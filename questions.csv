@@ -1,0 +1,9 @@
+question,op1,op2,op3,op4,correct answer
+"Who developed the C programming language?","James Gosling","Dennis Ritchie","Bjarne Stroustrup","Guido van Rossum","B"
+"Which function is the entry point of a C program?","start()","run()","main()","printf()","C"
+"Which data type is used to store an integer?","float","char","int","double","C"
+"Which function is used to display output in C?","scanf()","printf()","input()","print()","B"
+"Which header file is required for printf()?","stdlib.h","string.h","math.h","stdio.h","D"
+"Which operator is used for addition in C?","*","+","-","/","B"
+"Which loop executes at least once?","for loop","while loop","do-while loop","None of these","C"
+"Which of these is a valid single-line comment in C?","// comment","<!-- comment -->","** comment **","# comment","A"
