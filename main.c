@@ -22,7 +22,7 @@ int main()
     int questions_attempted = 0;
     int minus_marking=0;
 
-    char valid_options[] = {'A', 'B', 'C', 'D', 'a', 'b', 'c', 'd', '1', '2', '3', '4', ' '}; //space to skip the questions
+    char valid_options[] = {'A', 'B', 'C', 'D', 'a', 'b', 'c', 'd', '1', '2', '3', '4', 'q'}; //q to skip the questions
 
 
 
@@ -84,7 +84,7 @@ int main()
 
             if (found != true)
             {
-                printf("Invalid choice, please try again, enter space to skip the question.\n");
+                printf("Invalid choice, please try again, enter q to skip the question.\n");
                 goto choseoption;
             }
             else
@@ -100,7 +100,7 @@ int main()
                     questions_attempted++;
                     marks++;
                 }
-                else if (chosen_option == ' '){
+                else if (chosen_option == 'q'){
                     skipped_questions++;
                 }
                 else{
@@ -116,7 +116,8 @@ int main()
     printf("                   Examination Result                   \n");
     printf("-----------------------------------------------------------------------\n");
     printf("Total Questions: %d\n", total_questions);
-    printf("Attempted Questions: %d\n", questions_attempted);
+    printf("Attempted Questions: %d\n", total_questions-skipped_questions);
+    printf("Correct Questions: %d\n", questions_attempted);
     printf("Incorrect Questions: %d\n", total_questions - questions_attempted - skipped_questions);
     printf("Skipped Questions: %d\n", skipped_questions);
 
@@ -126,9 +127,11 @@ int main()
     float total_marks = positive_marks + negative_marks;
 
     printf("Maximum Marks: %d\n", max_marks);
-    printf("You Got %f marks\nTotal Positive Marks = %d, Total Negative Marks = %f\n", total_marks, positive_marks, negative_marks);
+    printf("You Got %.2f marks\nTotal Positive Marks = %d \nTotal Negative Marks = %.2f\n", total_marks, positive_marks, negative_marks);
 
-    printf("Percentage: %d \n", (marks*MARKSPQ*100)/max_marks);
+    if (max_marks!=0){
+        printf("Percentage: %.2f %% \n", (total_marks*100)/max_marks);
+    }
     printf("-----------------------------------------------------------------------\n");
 
     fclose(fp);
