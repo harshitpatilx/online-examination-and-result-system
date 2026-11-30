@@ -20,7 +20,7 @@ int main()
     int skipped_questions = 0;
     int total_questions = 0;
     int questions_attempted = 0;
-    int minus_marking=0;
+    float wrong_answers=0;
 
     char valid_options[] = {'A', 'B', 'C', 'D', 'a', 'b', 'c', 'd', '1', '2', '3', '4', 'q'}; //q to skip the questions
 
@@ -30,7 +30,7 @@ int main()
     printf("Welcome to The Examination System Interface:\n");
     printf("-----------------------------------------------------------------------\n");
     printf("Subject - %s\n", SUBJECT);
-    printf("Marking Scheme: Correct +%d, Incorrect %f, Unattempted 0\n", MARKSPQ, MINUSPQ);
+    printf("Marking Scheme: Correct +%d, Incorrect %.2f, Unattempted 0\n", MARKSPQ, MINUSPQ);
     printf("-----------------------------------------------------------------------\n");
 
     //Start of QUIZ
@@ -104,7 +104,7 @@ int main()
                     skipped_questions++;
                 }
                 else{
-                    minus_marking++;
+                    wrong_answers++;
                 }
                 printf("-----------------------------------------------------------------------\n");
             }
@@ -123,7 +123,7 @@ int main()
 
     int max_marks = total_questions*MARKSPQ;
     int positive_marks = marks*MARKSPQ;
-    float negative_marks = minus_marking*MINUSPQ;
+    float negative_marks = wrong_answers*MINUSPQ;
     float total_marks = positive_marks + negative_marks;
 
     printf("Maximum Marks: %d\n", max_marks);

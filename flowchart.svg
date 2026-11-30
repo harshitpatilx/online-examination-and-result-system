@@ -1,0 +1,190 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 940 2440" width="940" height="2440" font-family="Arial, Helvetica, sans-serif" xmlns:c2pa="http://c2pa.org/manifest">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#333"/>
+    </marker>
+    <style>
+      .t { font-size: 12px; fill: #111; text-anchor: middle; }
+      .lbl { font-size: 11px; fill: #333; font-weight: bold; }
+      .term { fill: #d1fae5; stroke: #059669; stroke-width: 1.5; }
+      .proc { fill: #dbeafe; stroke: #2563eb; stroke-width: 1.5; }
+      .dec  { fill: #fef3c7; stroke: #d97706; stroke-width: 1.5; }
+      .io   { fill: #fce7f3; stroke: #db2777; stroke-width: 1.5; }
+      .ln   { stroke: #333; stroke-width: 1.5; fill: none; marker-end: url(#arr); }
+      .ln0  { stroke: #333; stroke-width: 1.5; fill: none; }
+    </style>
+  </defs>
+
+  <rect width="940" height="2440" fill="#ffffff"/>
+
+  <!-- Title -->
+  <text x="15" y="24" font-size="13" font-weight="bold" fill="#111">Online Examination &amp;</text>
+  <text x="15" y="40" font-size="13" font-weight="bold" fill="#111">Result System – Flowchart</text>
+
+  <!-- Legend -->
+  <rect class="term" x="600" y="15" width="60" height="22" rx="11"/>
+  <text x="675" y="30" font-size="11" fill="#111">Start / Stop (terminator)</text>
+  <rect class="proc" x="600" y="45" width="60" height="22"/>
+  <text x="675" y="60" font-size="11" fill="#111">Process</text>
+  <polygon class="dec" points="630,75 660,90 630,105 600,90"/>
+  <text x="675" y="94" font-size="11" fill="#111">Decision</text>
+  <polygon class="io" points="610,112 660,112 650,134 600,134"/>
+  <text x="675" y="127" font-size="11" fill="#111">Input / Output</text>
+
+  <!-- 1 Start -->
+  <rect class="term" x="280" y="18" width="160" height="44" rx="22"/>
+  <text class="t" x="360" y="44">Start</text>
+  <path class="ln" d="M360,62 L360,90"/>
+
+  <!-- 2 Init -->
+  <rect class="proc" x="190" y="90" width="340" height="66"/>
+  <text class="t" x="360" y="112"><tspan x="360">Initialize: marks=0, skipped_questions=0,</tspan><tspan x="360" dy="15">total_questions=0, questions_attempted=0,</tspan><tspan x="360" dy="15">wrong_answers=0; valid_options[ ] = A-D, a-d, 1-4, q</tspan></text>
+  <path class="ln" d="M360,156 L360,186"/>
+
+  <!-- 3 Banner -->
+  <polygon class="io" points="210,186 530,186 510,246 190,246"/>
+  <text class="t" x="360" y="205"><tspan x="360">Display welcome banner, subject</tspan><tspan x="360" dy="15">(C Programming) and marking scheme</tspan><tspan x="360" dy="15">(+1 correct, -0.25 wrong, 0 skipped)</tspan></text>
+  <path class="ln" d="M360,246 L360,276"/>
+
+  <!-- 4 fopen -->
+  <rect class="proc" x="210" y="276" width="300" height="44"/>
+  <text class="t" x="360" y="302">fp = fopen("questions.csv", "r")</text>
+  <path class="ln" d="M360,320 L360,350"/>
+
+  <!-- 5 fp NULL? -->
+  <polygon class="dec" points="360,350 480,395 360,440 240,395"/>
+  <text class="t" x="360" y="399">fp == NULL ?</text>
+  <path class="ln" d="M480,395 L560,395"/>
+  <text class="lbl" x="512" y="388">Yes</text>
+  <polygon class="io" points="580,372 790,372 770,418 560,418"/>
+  <text class="t" x="675" y="391"><tspan x="675">perror("Unable to</tspan><tspan x="675" dy="14">open file")</tspan></text>
+  <path class="ln" d="M675,418 L675,448"/>
+  <rect class="term" x="605" y="448" width="140" height="40" rx="20"/>
+  <text class="t" x="675" y="472">Stop (return 1)</text>
+
+  <path class="ln" d="M360,440 L360,470"/>
+  <text class="lbl" x="370" y="459">No</text>
+
+  <!-- 7 skip header -->
+  <rect class="proc" x="210" y="470" width="300" height="44"/>
+  <text class="t" x="360" y="496">Skip header line: fgets(line, ...)</text>
+  <path class="ln" d="M360,514 L360,550"/>
+
+  <!-- 8 loop decision -->
+  <polygon class="dec" points="360,550 490,600 360,650 230,600"/>
+  <text class="t" x="360" y="596"><tspan x="360">Another line in file?</tspan><tspan x="360" dy="15">fgets(line) != NULL</tspan></text>
+  <path class="ln" d="M360,650 L360,690"/>
+  <text class="lbl" x="370" y="674">Yes</text>
+  <!-- No -> results -->
+  <path class="ln" d="M490,600 L890,600 L890,1970 L530,1970"/>
+  <text class="lbl" x="600" y="592">No (end of file)</text>
+
+  <!-- 9 tokenise -->
+  <rect class="proc" x="190" y="690" width="340" height="70"/>
+  <text class="t" x="360" y="714"><tspan x="360">Remove trailing newline:</tspan><tspan x="360" dy="15">line[strcspn(line, "\r\n")] = 0</tspan><tspan x="360" dy="15">strtok(): question, opt1-opt4, answer</tspan></text>
+  <path class="ln" d="M360,760 L360,795"/>
+
+  <!-- 10 fields valid? -->
+  <polygon class="dec" points="360,795 490,840 360,885 230,840"/>
+  <text class="t" x="360" y="836"><tspan x="360">All 6 fields</tspan><tspan x="360" dy="15">are non-NULL?</tspan></text>
+  <path class="ln0" d="M230,840 L60,840"/>
+  <text class="lbl" x="140" y="832">No</text>
+  <path class="ln" d="M360,885 L360,925"/>
+  <text class="lbl" x="370" y="909">Yes</text>
+
+  <!-- 11 -->
+  <rect class="proc" x="190" y="925" width="340" height="50"/>
+  <text class="t" x="360" y="946"><tspan x="360">correct_option = answer[1];</tspan><tspan x="360" dy="15">total_questions++</tspan></text>
+  <path class="ln" d="M360,975 L360,1005"/>
+
+  <!-- 12 display question -->
+  <polygon class="io" points="210,1005 530,1005 510,1065 190,1065"/>
+  <text class="t" x="360" y="1031"><tspan x="360">Display question (Q:)</tspan><tspan x="360" dy="15">and options A) B) C) D)</tspan></text>
+  <path class="ln" d="M360,1065 L360,1095"/>
+
+  <!-- 13 input -->
+  <polygon class="io" points="210,1095 530,1095 510,1145 190,1145"/>
+  <text class="t" x="360" y="1116"><tspan x="360">Print "Enter your Choice:"</tspan><tspan x="360" dy="15">Read chosen_option (scanf)</tspan></text>
+  <path class="ln" d="M360,1145 L360,1180"/>
+
+  <!-- 14 valid? -->
+  <polygon class="dec" points="360,1180 490,1225 360,1270 230,1225"/>
+  <text class="t" x="360" y="1221"><tspan x="360">chosen_option in</tspan><tspan x="360" dy="15">valid_options[ ] ?</tspan></text>
+  <path class="ln" d="M490,1225 L560,1225"/>
+  <text class="lbl" x="522" y="1218">No</text>
+  <polygon class="io" points="580,1200 790,1200 770,1250 560,1250"/>
+  <text class="t" x="675" y="1221"><tspan x="675">Print "Invalid choice,</tspan><tspan x="675" dy="15">enter q to skip" (goto)</tspan></text>
+  <path class="ln" d="M675,1200 L675,1120 L520,1120"/>
+  <path class="ln" d="M360,1270 L360,1315"/>
+  <text class="lbl" x="370" y="1297">Yes</text>
+
+  <!-- 16 normalize -->
+  <rect class="proc" x="190" y="1315" width="340" height="70"/>
+  <text class="t" x="360" y="1339"><tspan x="360">Normalize input:</tspan><tspan x="360" dy="15">a/1 → A, b/2 → B, c/3 → C, d/4 → D</tspan><tspan x="360" dy="15">(q stays q)</tspan></text>
+  <path class="ln" d="M360,1385 L360,1420"/>
+
+  <!-- 17 correct? -->
+  <polygon class="dec" points="360,1420 490,1465 360,1510 230,1465"/>
+  <text class="t" x="360" y="1461"><tspan x="360">chosen_option ==</tspan><tspan x="360" dy="15">correct_option ?</tspan></text>
+  <path class="ln" d="M490,1465 L560,1465"/>
+  <text class="lbl" x="522" y="1458">Yes</text>
+  <rect class="proc" x="560" y="1440" width="220" height="50"/>
+  <text class="t" x="670" y="1461"><tspan x="670">marks++;</tspan><tspan x="670" dy="15">questions_attempted++</tspan></text>
+  <path class="ln0" d="M780,1465 L830,1465 L830,1795"/>
+  <path class="ln" d="M830,1795 L510,1795"/>
+  <path class="ln" d="M360,1510 L360,1540"/>
+  <text class="lbl" x="370" y="1530">No</text>
+
+  <!-- 19 skip? -->
+  <polygon class="dec" points="360,1540 480,1585 360,1630 240,1585"/>
+  <text class="t" x="360" y="1581"><tspan x="360">chosen_option</tspan><tspan x="360" dy="15">== 'q' ?</tspan></text>
+  <path class="ln" d="M480,1585 L560,1585"/>
+  <text class="lbl" x="522" y="1578">Yes</text>
+  <rect class="proc" x="560" y="1560" width="220" height="50"/>
+  <text class="t" x="670" y="1589">skipped_questions++</text>
+  <path class="ln0" d="M780,1585 L830,1585"/>
+  <path class="ln" d="M360,1630 L360,1670"/>
+  <text class="lbl" x="370" y="1654">No</text>
+
+  <!-- 21 wrong -->
+  <rect class="proc" x="210" y="1670" width="300" height="50"/>
+  <text class="t" x="360" y="1691"><tspan x="360">Wrong answer:</tspan><tspan x="360" dy="15">wrong_answers++</tspan></text>
+  <path class="ln" d="M360,1720 L360,1770"/>
+
+  <!-- 22 separator -->
+  <rect class="proc" x="210" y="1770" width="300" height="50"/>
+  <text class="t" x="360" y="1799">Print separator line</text>
+  <!-- loop back to 8 -->
+  <path class="ln" d="M360,1820 L360,1850 L60,1850 L60,600 L230,600"/>
+  <text class="lbl" x="150" y="1842">Next question (loop)</text>
+
+  <!-- 23 compute -->
+  <rect class="proc" x="190" y="1920" width="340" height="100"/>
+  <text class="t" x="360" y="1944"><tspan x="360">Compute marks:</tspan><tspan x="360" dy="15">max_marks = total_questions × MARKSPQ</tspan><tspan x="360" dy="15">positive_marks = marks × MARKSPQ</tspan><tspan x="360" dy="15">negative_marks = wrong_answers × MINUSPQ</tspan><tspan x="360" dy="15">total_marks = positive + negative</tspan></text>
+  <path class="ln" d="M360,2020 L360,2050"/>
+
+  <!-- 24 display results -->
+  <polygon class="io" points="210,2050 530,2050 510,2140 190,2140"/>
+  <text class="t" x="360" y="2077"><tspan x="360">Display result:</tspan><tspan x="360" dy="15">Total, Attempted (total - skipped),</tspan><tspan x="360" dy="15">Correct, Incorrect, Skipped,</tspan><tspan x="360" dy="15">Maximum, Total / +ve / -ve marks</tspan></text>
+  <path class="ln" d="M360,2140 L360,2175"/>
+
+  <!-- 25 max_marks != 0 -->
+  <polygon class="dec" points="360,2175 490,2220 360,2265 230,2220"/>
+  <text class="t" x="360" y="2224">max_marks != 0 ?</text>
+  <path class="ln" d="M490,2220 L560,2220"/>
+  <text class="lbl" x="522" y="2213">Yes</text>
+  <polygon class="io" points="580,2195 800,2195 780,2245 560,2245"/>
+  <text class="t" x="680" y="2216"><tspan x="680">Print Percentage =</tspan><tspan x="680" dy="15">(total_marks × 100) / max_marks</tspan></text>
+  <path class="ln" d="M680,2245 L680,2320 L510,2320"/>
+  <path class="ln" d="M360,2265 L360,2295"/>
+  <text class="lbl" x="370" y="2284">No</text>
+
+  <!-- 27 fclose -->
+  <rect class="proc" x="210" y="2295" width="300" height="50"/>
+  <text class="t" x="360" y="2324">fclose(fp);</text>
+  <path class="ln" d="M360,2345 L360,2375"/>
+
+  <!-- Stop -->
+  <rect class="term" x="280" y="2375" width="160" height="44" rx="22"/>
+  <text class="t" x="360" y="2401">Stop  (return 0)</text>
+<metadata><c2pa:manifest>AAAWgmp1bWIAAAAeanVtZGMycGEAEQAQgAAAqgA4m3EDYzJwYQAAABZcanVtYgAAAEdqdW1kYzJtYQARABCAAACqADibcQN1cm46YzJwYTo3N2U1YjNmOS1mNWRmLTRmZDEtODI1Ny01MTBiMmQ5M2Q2MzIAAAADl2p1bWIAAAApanVtZGMyYXMAEQAQgAAAqgA4m3EDYzJwYS5hc3NlcnRpb25zAAAAALxqdW1iAAAARGp1bWRjYm9yABEAEIAAAKoAOJtxE2MycGEuaW5ncmVkaWVudC52MwAAAAAYYzJzaIuRlF1YebdEXDJfvm44zy0AAABwY2JvcqNpZGM6Zm9ybWF0bWltYWdlL3N2Zyt4bWxqaW5zdGFuY2VJRHgseG1wOmlpZDphZjM4ZGI3NC0zMmViLTQ1ZGItODZmMC0yOTdjMzNiNDAyYTlscmVsYXRpb25zaGlwaHBhcmVudE9mAAAB4mp1bWIAAABBanVtZGNib3IAEQAQgAAAqgA4m3ETYzJwYS5hY3Rpb25zLnYyAAAAABhjMnNo2SkW2dI6hJaTKkXN4Z/wHAAAAZljYm9yomdhY3Rpb25zgqJmYWN0aW9ua2MycGEub3BlbmVkanBhcmFtZXRlcnOha2luZ3JlZGllbnRzgaJjdXJseC1zZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmluZ3JlZGllbnQudjNkaGFzaFgghGJL3lX/Fp9eadBVO0Zr4MUI77M39CT6V0tlI7XTFUukZmFjdGlvbngdY29tLmFudGhyb3BpYy5jbGF1ZGUucHJvdmlkZWRqcGFyYW1ldGVyc6F4H2NvbS5hbnRocm9waWMub3JpZ2luLWNvbmZpZGVuY2VndW5rbm93bmtkZXNjcmlwdGlvbnhmQ2xhdWRlIHByb3ZpZGVkIHRoaXMgZmlsZSBhdCB0aGUgcmVxdWVzdCBvZiBhIHVzZXIgYW5kIG1heSBoYXZlIGNyZWF0ZWQgb3IgbW9kaWZpZWQgdGhlIGZpbGUgY29udGVudHMubXNvZnR3YXJlQWdlbnShZG5hbWVmQ2xhdWRlcmFsbEFjdGlvbnNJbmNsdWRlZPUAAADIanVtYgAAAEBqdW1kY2JvcgARABCAAACqADibcRNjMnBhLmhhc2guZGF0YQAAAAAYYzJzaDkrKM97jFJ6lfN3TyUZ6uQAAACAY2JvcqVjYWxnZnNoYTI1NmNwYWRMAAAAAAAAAAAAAAAAZGhhc2hYIE1x8TO0aS2cAKS4X5vhomBELy+Ct1NNAziNoayRhZN6ZG5hbWVuanVtYmYgbWFuaWZlc3RqZXhjbHVzaW9uc4GiZXN0YXJ0GSmKZmxlbmd0aBkeBAAAAj5qdW1iAAAAJ2p1bWRjMmNsABEAEIAAAKoAOJtxA2MycGEuY2xhaW0udjIAAAACD2Nib3KlY2FsZ2ZzaGEyNTZpc2lnbmF0dXJleE1zZWxmI2p1bWJmPS9jMnBhL3VybjpjMnBhOjc3ZTViM2Y5LWY1ZGYtNGZkMS04MjU3LTUxMGIyZDkzZDYzMi9jMnBhLnNpZ25hdHVyZWppbnN0YW5jZUlEeCx4bXA6aWlkOjg0MDZkMzE3LWZmNWYtNGE1My1iYzFiLWRhNzYxMGVjMTgxZHJjcmVhdGVkX2Fzc2VydGlvbnODomN1cmx4LXNlbGYjanVtYmY9YzJwYS5hc3NlcnRpb25zL2MycGEuaW5ncmVkaWVudC52M2RoYXNoWCCEYkveVf8Wn15p0FU7RmvgxQjvszf0JPpXS2UjtdMVS6JjdXJseCpzZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmFjdGlvbnMudjJkaGFzaFggecTkSeDTdRY1eedigD+Szl2lAp293ZmjLfw1WThpqFuiY3VybHgpc2VsZiNqdW1iZj1jMnBhLmFzc2VydGlvbnMvYzJwYS5oYXNoLmRhdGFkaGFzaFggPz7x2aNvY3P4VbBrjmAhhzzZMvFVAiTf3gCXcVw3KVF0Y2xhaW1fZ2VuZXJhdG9yX2luZm+jZG5hbWVvQW50aHJvcGljIEZpbGVzZ3ZlcnNpb25lMS4wLjBrc3BlY1ZlcnNpb25lMi40LjAAABA4anVtYgAAAChqdW1kYzJjcwARABCAAACqADibcQNjMnBhLnNpZ25hdHVyZQAAABAIY2JvctKEWQISogEmGCFZAgowggIGMIIBjaADAgECAhRA5aAK7sI50L64g/oGQgU9Z1UTADAKBggqhkjOPQQDAzBJMRcwFQYDVQQKEw5BbnRocm9waWMsIFBCQzEuMCwGA1UEAxMlQW50aHJvcGljIENvbnRlbnQgQ3JlZGVudGlhbHMgUm9vdCBDQTAeFw0yNjA4MDcxODQzNTZaFw0yODA4MDYxOTQzNTZaMEQxFzAVBgNVBAoTDkFudGhyb3BpYywgUEJDMSkwJwYDVQQDEyBBbnRocm9waWMgQ2xhdWRlIENvbnRlbnQgU2lnbmluZzBZMBMGByqGSM49AgEGCCqGSM49AwEHA0IABJh6CmvLUBgFFNU0vUKlOVtE6djd17L5SuwX0LemFisBM3dkd/3cyjxFA3Qo5S46fX0/ihY0VZ7mfb9KF703t5OjWDBWMA4GA1UdDwEB/wQEAwIHgDAVBgNVHSUEDjAMBgorBgEEAYPoXgIBMAwGA1UdEwEB/wQCMAAwHwYDVR0jBBgwFoAUzlHiBIFOZFsj+OPEz5o+nMHXXMIwCgYIKoZIzj0EAwMDZwAwZAIwMXMdFJ4BetLLVY7ORuE9noqbbAZOZn/aArXyTwFAZfKrPzxF2vPoJNf1+UCdg1XGAjBwX1zd9WGqYkqmL5SFqw1QySjr1zJfpJM9+1rdDwSPLMOPOjKuiXjoU/pUUeG9RwmhY3BhZFkNngAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPZYQAxmlRPHQWgjHCu4Vz76TJjIInxj7x3oXx5cyhWCUDAIUZrIyUJoXw6Hxw4O8KdgNGbuKNWOUIqj+yGDIOT8Vkw=</c2pa:manifest></metadata></svg>
